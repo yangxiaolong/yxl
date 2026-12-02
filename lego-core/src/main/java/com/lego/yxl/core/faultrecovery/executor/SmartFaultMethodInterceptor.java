@@ -6,6 +6,7 @@ import com.lego.yxl.core.faultrecovery.annotation.SmartFault;
 import lombok.extern.slf4j.Slf4j;
 import org.aopalliance.intercept.MethodInterceptor;
 import org.aopalliance.intercept.MethodInvocation;
+import org.jetbrains.annotations.NotNull;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.core.annotation.AnnotatedElementUtils;
 import org.springframework.core.annotation.AnnotationUtils;
@@ -36,7 +37,7 @@ public class SmartFaultMethodInterceptor implements MethodInterceptor {
     }
 
     @Override
-    public Object invoke(MethodInvocation methodInvocation) throws Throwable {
+    public Object invoke(@NotNull MethodInvocation methodInvocation) throws Throwable {
         if (!enable) {
             return methodInvocation.proceed();
         }

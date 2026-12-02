@@ -1,9 +1,11 @@
 logging:
+  pattern:
+    console: "[%-15.15thread] %-5level %-40.40logger{39} : %m%n%wEx"
   level:
     root: info
-    com.lego.yxl: debug
-    org.springframework.web: trace
-    org.springframework.data.rest: trace
+    com.lego.yxl: info
+    org.springframework.web: info
+    org.springframework.data.rest: info
 
 server:
   port: 8083
