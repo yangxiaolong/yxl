@@ -12,21 +12,27 @@ import org.springframework.aop.support.annotation.AnnotationMatchingPointcut;
 import org.springframework.boot.autoconfigure.AutoConfiguration;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnBean;
 import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Role;
 
 import java.util.Optional;
 
+import static org.springframework.beans.factory.config.BeanDefinition.ROLE_INFRASTRUCTURE;
+
 @AutoConfiguration
 @ConditionalOnBean(ActionTypeProvider.class)
+@Role(value = ROLE_INFRASTRUCTURE)
 public class SmartFaultAutoConfiguration {
 
     @ConditionalOnBean(ActionTypeProvider.class)
     @Bean
+    @Role(value = ROLE_INFRASTRUCTURE)
     public SmartFaultMethodInterceptor smartFaultAspect(ActionTypeProvider actionTypeProvider,
                                                         Optional<ExceptionMapProvider> defaultExceptionMapProvider) {
         return new SmartFaultMethodInterceptor(actionTypeProvider, defaultExceptionMapProvider.orElse(null));
     }
 
     @Bean
+    @Role(value = ROLE_INFRASTRUCTURE)
     @ConditionalOnBean(SmartFaultMethodInterceptor.class)
     public PointcutAdvisor smartAdvisor(SmartFaultMethodInterceptor smartFaultMethodInterceptor) {
         AnnotationMatchingPointcut methodPointcut =
