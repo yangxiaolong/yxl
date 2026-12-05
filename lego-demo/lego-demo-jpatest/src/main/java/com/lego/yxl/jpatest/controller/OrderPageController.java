@@ -23,17 +23,17 @@ public class OrderPageController {
     @Autowired
     OrderPageService orderService;
 
-    @GetMapping("/users")
-    public Page<Order> getUsersByPage() {
+    @GetMapping()
+    public Page<Order> getByPage() {
         return orderService.getUsersByPage(0, 10);
     }
 
-    @GetMapping("/users/all")
+    @GetMapping("/all")
     public Iterable<Order> getAll() {
         return orderService.findAll();
     }
 
-    @GetMapping("/users/findTop10ByStatusOrderByIdDesc")
+    @GetMapping("/findTop10ByStatusOrderByIdDesc")
     public List<Order> findTop10ByStatusOrderByIdDesc() {
         return orderService.findTop10ByStatusOrderByIdDesc();
     }

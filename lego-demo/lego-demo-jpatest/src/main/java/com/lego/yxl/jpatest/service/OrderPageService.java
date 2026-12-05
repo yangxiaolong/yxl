@@ -39,7 +39,9 @@ public class OrderPageService {
     }
 
     public List<Order> findTop10ByStatusOrderByIdDesc() {
-        return commandRepository.findTop10ByStatusOrderByIdDesc(OrderStatus.NONE);
+        List<Order> orders = commandRepository.findTop10ByStatusOrderByIdDesc(OrderStatus.NONE);
+        orders.forEach(s -> s.getItems().forEach(t -> System.out.println(t.getStatus())));
+        return orders;
     }
 
 }
