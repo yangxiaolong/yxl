@@ -7,6 +7,7 @@ import jakarta.persistence.*;
 import lombok.AccessLevel;
 import lombok.Data;
 import lombok.Setter;
+import org.hibernate.annotations.DynamicUpdate;
 import org.springframework.util.StringUtils;
 
 import java.util.ArrayList;
@@ -22,7 +23,7 @@ import java.util.List;
         name = "Order.withItems",  // 实体图名称
         attributeNodes = @NamedAttributeNode("items")  // 需要加载的关联属性
 )
-
+@DynamicUpdate
 public class Order {
 
     //    @Id

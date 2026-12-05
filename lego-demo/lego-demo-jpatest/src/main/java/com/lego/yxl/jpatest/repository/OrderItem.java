@@ -6,11 +6,13 @@ import jakarta.persistence.*;
 import lombok.AccessLevel;
 import lombok.Data;
 import lombok.Setter;
+import org.hibernate.annotations.DynamicUpdate;
 
 @Data
 @Entity(name = "CommandOrderItem")
 @Table(name = "tb_order_item")
 @Setter(AccessLevel.PRIVATE)
+@DynamicUpdate
 public class OrderItem {
     //    @Id
 //    @GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "order_item_seq")

@@ -2,7 +2,7 @@
 GET http://localhost:8080/order/create
 
 ###
-GET http://localhost:8080/order/modifyAddress/35/address4
+GET http://localhost:8080/order/modifyAddress/1/address4
 
 ###
 GET http://localhost:8080/order/modifyAddress_add

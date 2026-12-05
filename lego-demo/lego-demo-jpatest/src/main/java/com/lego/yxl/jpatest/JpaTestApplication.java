@@ -7,10 +7,9 @@ import org.springframework.data.jpa.repository.config.EnableJpaRepositories;
 import org.springframework.scheduling.annotation.EnableAsync;
 
 /**
- * https://mp.weixin.qq.com/s/5q6DohyVSS4JyprUibt1Sg
+ * https://mp.weixin.qq.com/s/xBV89hIcs-MYzhH9zRtO2g
  */
 @SpringBootApplication
-@EnableAspectJAutoProxy(proxyTargetClass = true)
 @EnableJpaRepositories(basePackages = "com.lego.yxl.jpatest.repository")
 @EnableAsync
 public class JpaTestApplication {

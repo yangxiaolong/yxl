@@ -32,30 +32,34 @@ public class OrderService {
     }
 
     public void modifyAddress(Long orderId, String address) {
-        Optional<Order> orderOptional = repository.findById(orderId);
+        Optional<Order> orderOptional = findById(orderId);
         if (orderOptional.isPresent()) {
             Order order = orderOptional.get();
             order.modifyAddress(address);
             this.repository.save(order);
 
-            Order orderInDB = this.repository.findById(order.getId()).get();
+            Order orderInDB = findById(order.getId()).get();
             Assertions.assertEquals(address, orderInDB.getAddress().getDetail());
         }
     }
 
     public void paySuccess(PaySuccessCommand command) {
-        Optional<Order> orderOptional = repository.findById(command.getOrderId());
+        Optional<Order> orderOptional = findById(command.getOrderId());
         if (orderOptional.isPresent()) {
             Order order = orderOptional.get();
             order.paySuccess(command);
             this.repository.save(order);
 
-            Order orderInDB = this.repository.findById(order.getId()).get();
+            Order orderInDB = findById(order.getId()).get();
             Assertions.assertEquals(OrderStatus.PAID, orderInDB.getStatus());
-            orderInDB.getItems().forEach(orderItem -> {
-                Assertions.assertEquals(OrderStatus.PAID, orderItem.getStatus());
-            });
+            orderInDB.getItems().forEach(orderItem ->
+                    Assertions.assertEquals(OrderStatus.PAID, orderItem.getStatus())
+            );
         }
+    }
+
+    public Optional<Order> findById(Long id) {
+        return this.repository.findById(id);
     }
 
 }

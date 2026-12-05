@@ -4,6 +4,7 @@ import com.google.common.collect.Lists;
 import com.lego.yxl.jpatest.command.CreateOrderCommand;
 import com.lego.yxl.jpatest.command.PaySuccessCommand;
 import com.lego.yxl.jpatest.command.ProductForBuy;
+import com.lego.yxl.jpatest.enums.OrderStatus;
 import com.lego.yxl.jpatest.repository.Order;
 import com.lego.yxl.jpatest.service.OrderService;
 import lombok.extern.slf4j.Slf4j;
@@ -61,14 +62,18 @@ public class OrderTestController {
         // Lazy 加载，只加载 orderAddress
         // 修改后，只更新 OrderAddress
         this.orderService.modifyAddress(order.getId(), address);
+
+        Order orderInDB = this.orderService.findById(order.getId()).get();
+        Assertions.assertEquals(address, orderInDB.getAddress().getDetail());
     }
 
     @GetMapping("/modifyAddress_update")
     public void modifyAddress_update() {
-        // 新订单部存在地址信息（没有 userAddress）
+        // 新订单部存在地址信息（userAddress）
         Order order = null;
         {
             CreateOrderCommand command = createOrderCommand(30L);
+            command.setUserAddress("userAddress new");
             order = this.orderService.createOrder(command);
             Assertions.assertNotNull(order.getId());
         }
@@ -77,11 +82,14 @@ public class OrderTestController {
         // 修改后，只更新 OrderAddress
         String address = "修改地址";
         this.orderService.modifyAddress(order.getId(), address);
+
+        Order orderInDB = this.orderService.findById(order.getId()).get();
+        Assertions.assertEquals(address, orderInDB.getAddress().getDetail());
     }
 
     @GetMapping("/paySuccess")
     public void paySuccess() {
-        Order order = null;
+        Order order;
         {
             CreateOrderCommand command = createOrderCommand(50L);
             order = this.orderService.createOrder(command);
@@ -95,6 +103,12 @@ public class OrderTestController {
         // Lazy 加载，只加载 orderItem
         // 修改后，更新 order 和 OrderItem
         this.orderService.paySuccess(paySuccessCommand);
+
+        Order orderInDB = this.orderService.findById(order.getId()).get();
+        Assertions.assertEquals(OrderStatus.PAID, orderInDB.getStatus());
+        orderInDB.getItems().forEach(orderItem ->
+                Assertions.assertEquals(OrderStatus.PAID, orderItem.getStatus())
+        );
     }
 
     private CreateOrderCommand createOrderCommand(long userId) {
