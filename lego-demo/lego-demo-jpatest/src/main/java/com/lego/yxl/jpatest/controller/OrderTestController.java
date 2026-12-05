@@ -43,6 +43,8 @@ public class OrderTestController {
     @GetMapping("/modifyAddress/{orderId}/{address}")
     public void modifyAddress(@PathVariable Long orderId, @PathVariable String address) {
         orderService.modifyAddress(orderId, address);
+        Order orderInDB = this.orderService.findById(orderId).get();
+        Assertions.assertEquals(address, orderInDB.getAddress().getDetail());
     }
 
     @GetMapping("/modifyAddress_add")
