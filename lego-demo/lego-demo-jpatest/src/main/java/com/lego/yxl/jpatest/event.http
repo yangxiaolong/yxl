@@ -1,5 +1,11 @@
 ###
-GET http://localhost:8080/order/publishEvent
+GET http://localhost:8080/publishEvent
 
 ###
-GET http://localhost:8080/order/myTransactionalEvent
+GET http://localhost:8080/publishTransactionalEventWithoutTx
+
+###
+GET http://localhost:8080/myTransactionalEvent
+
+###
+GET http://localhost:8080/myTransactionalEventRollback

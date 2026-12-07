@@ -10,11 +10,9 @@ import java.util.Optional;
  */
 public class MyTransactionalEvent {
 
-    private EventController controller;
     private Optional<Order> optional;
 
-    public MyTransactionalEvent(EventController controller, Optional<Order> optional) {
-        this.controller = controller;
+    public MyTransactionalEvent( Optional<Order> optional) {
         this.optional = optional;
     }
 }
