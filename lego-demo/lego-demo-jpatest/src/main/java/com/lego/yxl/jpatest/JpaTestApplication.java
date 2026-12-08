@@ -7,6 +7,7 @@ import org.springframework.scheduling.annotation.EnableAsync;
 
 /**
  * https://mp.weixin.qq.com/s/xBV89hIcs-MYzhH9zRtO2g
+ * https://mp.weixin.qq.com/s/wZ1s_fVic1aDqzkb6S662w
  */
 @SpringBootApplication
 @EnableJpaRepositories(basePackages = "com.lego.yxl.jpatest.repository")

@@ -17,7 +17,7 @@ import java.util.Optional;
  * @create 2024/9/21
  */
 @RestController
-@RequestMapping()
+@RequestMapping
 @Slf4j
 public class EventController {
 
