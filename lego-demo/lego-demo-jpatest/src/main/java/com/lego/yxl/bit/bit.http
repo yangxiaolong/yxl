@@ -1,0 +1,18 @@
+###
+POST http://localhost:8080/bit/create
+Content-Type: application/json
+
+{
+  "enableCache": false,
+  "enableCacheSync": true,
+  "enableExpireCheck": true
+}
+
+
+###
+POST http://localhost:8080/bit/create
+Content-Type: application/json
+
+{
+  "enableExpireCheck": true
+}
