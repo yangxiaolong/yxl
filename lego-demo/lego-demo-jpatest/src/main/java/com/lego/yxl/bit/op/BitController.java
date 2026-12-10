@@ -14,7 +14,7 @@ import org.springframework.web.bind.annotation.RestController;
 public class BitController {
 
     @PostMapping("/create")
-    public BitPO createTinyUrlSwitch(@RequestBody BitCommand command) {
+    public BitPO create(@RequestBody BitCommand command) {
         BitPO bitPO = new BitPO();
         bitPO.init(command);
         return bitPO;
