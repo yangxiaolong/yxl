@@ -24,6 +24,7 @@ spring:
         order_inserts: true
         order_updates: true
         jdbc.batch_size: 50                       # 批处理核心：批量大小
+    open-in-view: false # test lazy Exception
 
 # QueryPlanCache in 内存溢出的问题 hibernate6已经不包含 QueryPlanCache.java
 #  QueryInterpretationCache QueryEngine 实现
@@ -32,10 +33,6 @@ spring:
 #      hibernate:
 #        query:
 #          plan_parameter_metadata_max_size: 128
-
-
-#  jpa:
-#    open-in-view: false # test lazy Exception
 
 logging:
   pattern:
