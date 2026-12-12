@@ -1,8 +1,8 @@
 package com.lego.yxl.jpatest.controller;
 
-import com.lego.yxl.jpatest.command.BitCommand;
-import com.lego.yxl.jpatest.repository.Bit;
-import com.lego.yxl.jpatest.repository.BitRepository;
+import com.lego.yxl.jpatest.command.BitDemoCommand;
+import com.lego.yxl.jpatest.repository.BitDemo;
+import com.lego.yxl.jpatest.repository.BitDemoRepository;
 import lombok.SneakyThrows;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.transaction.annotation.Transactional;
@@ -21,23 +21,23 @@ import org.springframework.web.bind.annotation.RestController;
 public class BitController {
 
     @Autowired
-    BitRepository bitRepository;
+    BitDemoRepository bitDemoRepository;
 
     @PostMapping("/create")
-    public Bit create(@RequestBody BitCommand command) {
-        Bit bit = Bit.create(command);
-        bitRepository.save(bit);
-        return bit;
+    public BitDemo create(@RequestBody BitDemoCommand command) {
+        BitDemo bitDemo = BitDemo.create(command);
+        bitDemoRepository.save(bitDemo);
+        return bitDemo;
     }
 
     @SneakyThrows
     @PostMapping("/update")
-    public Bit update(@RequestBody BitCommand command) {
+    public BitDemo update(@RequestBody BitDemoCommand command) {
         Long id = command.getId();
-        Bit bit = bitRepository.findById(id).orElseThrow(() -> new Exception("not exist"));
-        bit.initSwitch(command);
-//        bitRepository.save(bit);
-        return bit;
+        BitDemo bitDemo = bitDemoRepository.findById(id).orElseThrow(() -> new Exception("not exist"));
+        bitDemo.updateSwitches(command);
+//        bitDemoRepository.save(bitDemo);//可写可不写
+        return bitDemo;
     }
 
 }

@@ -1,7 +1,7 @@
 package com.lego.yxl.jpatest.repository;
 
 import com.lego.yxl.core.bitop.intop.IntMaskOp;
-import com.lego.yxl.jpatest.command.BitCommand;
+import com.lego.yxl.jpatest.command.BitDemoCommand;
 import jakarta.persistence.*;
 import lombok.AccessLevel;
 import lombok.Data;
@@ -16,7 +16,7 @@ import org.hibernate.annotations.DynamicUpdate;
 @Table(name = "bit_demo")
 @Setter(AccessLevel.PRIVATE)
 @DynamicUpdate
-public class Bit {
+public class BitDemo {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -32,17 +32,20 @@ public class Bit {
     /**
      * 占用第 1 个 bit 位
      */
-    private static final IntMaskOp CACHE_ENABLE = IntMaskOp.MASK_1;
+    private transient static final IntMaskOp CACHE_ENABLE = IntMaskOp.MASK_1;
 
     /**
      * 占用第 2 个 bit 位
      */
-    private static final IntMaskOp CACHE_SYNC_ENABLE = IntMaskOp.MASK_2;
+    private transient static final IntMaskOp CACHE_SYNC_ENABLE = IntMaskOp.MASK_2;
 
     /**
      * 占用第 3 个 bit 位
      */
-    private static final IntMaskOp EXPIRE_CHECK_ENABLE = IntMaskOp.MASK_3;
+    private transient static final IntMaskOp EXPIRE_CHECK_ENABLE = IntMaskOp.MASK_3;
+    //...
+
+    private transient static final IntMaskOp CHECK_32_ENABLE = IntMaskOp.MASK_32;
 
     public boolean isEnableCache() {
         return CACHE_ENABLE.isSet(this.switches);
@@ -56,13 +59,17 @@ public class Bit {
         return EXPIRE_CHECK_ENABLE.isSet(this.switches);
     }
 
-    public static Bit create(BitCommand command) {
-        Bit bit = new Bit();
-        bit.initSwitch(command);
-        return bit;
+    public boolean isCheck32Enable() {
+        return CHECK_32_ENABLE.isSet(this.switches);
     }
 
-    public void initSwitch(BitCommand command) {
+    public static BitDemo create(BitDemoCommand command) {
+        BitDemo bitDemo = new BitDemo();
+        bitDemo.updateSwitches(command);
+        return bitDemo;
+    }
+
+    public void updateSwitches(BitDemoCommand command) {
         if (command.getEnableCache() != null) {
             setSwitches(CACHE_ENABLE.set(this.getSwitches(), command.getEnableCache()));
         }
@@ -71,6 +78,10 @@ public class Bit {
         }
         if (command.getEnableExpireCheck() != null) {
             setSwitches(EXPIRE_CHECK_ENABLE.set(this.getSwitches(), command.getEnableExpireCheck()));
+        }
+        //...
+        if (command.getEnableCheck32() != null) {
+            setSwitches(CHECK_32_ENABLE.set(this.getSwitches(), command.getEnableCheck32()));
         }
     }
 }

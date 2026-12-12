@@ -5,7 +5,8 @@ Content-Type: application/json
 {
   "enableCache": false,
   "enableCacheSync": true,
-  "enableExpireCheck": true
+  "enableExpireCheck": true,
+  "enableCheck32": true
 }
 
 
@@ -23,7 +24,8 @@ POST http://localhost:8080/bit/update
 Content-Type: application/json
 
 {
-  "id": 2,
+  "id": 8,
   "enableCacheSync": false,
-  "enableExpireCheck": true
+  "enableExpireCheck": true,
+  "enableCheck32": false
 }
