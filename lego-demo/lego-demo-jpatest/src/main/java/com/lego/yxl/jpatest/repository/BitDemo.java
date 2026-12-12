@@ -55,11 +55,11 @@ public class BitDemo {
         return CACHE_SYNC_ENABLE.isSet(this.switches);
     }
 
-    public boolean isExpireCheckEnable() {
+    public boolean isEnableExpireCheck() {
         return EXPIRE_CHECK_ENABLE.isSet(this.switches);
     }
 
-    public boolean isCheck32Enable() {
+    public boolean isEnableCheck32() {
         return CHECK_32_ENABLE.isSet(this.switches);
     }
 
