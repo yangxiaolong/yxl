@@ -1,2 +1,6 @@
 baseEnum:
   basePackage: com.lego.yxl.enums
+
+logging:
+  pattern:
+    console: "[%-15.15thread] %-5level %-40.40logger{39} : %m%n%wEx"
