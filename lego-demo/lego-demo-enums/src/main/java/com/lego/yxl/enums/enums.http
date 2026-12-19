@@ -24,3 +24,12 @@ Content-Type: application/json
 
 ###
 GET http://localhost:8080/enum/bodyToJson
+
+
+###
+POST http://localhost:8080/enumdemo/insert
+Content-Type: application/json
+
+{
+  "newsStatus": 10
+}

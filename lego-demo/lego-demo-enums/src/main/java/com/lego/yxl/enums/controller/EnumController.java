@@ -2,11 +2,9 @@ package com.lego.yxl.enums.controller;
 
 import com.lego.yxl.core.enums.mvc.CommonEnumVO;
 import com.lego.yxl.core.enums.mvc.RestResult;
-import lombok.Data;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.Arrays;
-import java.util.List;
 
 /**
  * @auther yangxiaolong
@@ -35,16 +33,6 @@ public class EnumController {
         NewsStatusResponseBody newsStatusResponseBody = new NewsStatusResponseBody();
         newsStatusResponseBody.setNewsStatus(Arrays.asList(NewsStatus.values()));
         return RestResult.success(newsStatusResponseBody);
-    }
-
-    @Data
-    public static class NewsStatusRequestBody {
-        private NewsStatus newsStatus;
-    }
-
-    @Data
-    public static class NewsStatusResponseBody {
-        private List<NewsStatus> newsStatus;
     }
 
 }
