@@ -5,13 +5,12 @@ import org.aopalliance.intercept.MethodInterceptor;
 import org.aopalliance.intercept.MethodInvocation;
 import org.apache.commons.lang3.reflect.FieldUtils;
 import org.springframework.aop.ProxyMethodInvocation;
+import org.springframework.beans.BeanUtils;
 import org.springframework.cglib.proxy.InvocationHandler;
 
+import java.beans.PropertyDescriptor;
 import java.lang.reflect.Method;
 import java.util.Map;
-
-import static ch.qos.logback.core.joran.util.beans.BeanUtil.getPropertyName;
-import static ch.qos.logback.core.joran.util.beans.BeanUtil.isGetter;
 
 public class LazyLoaderInterceptor implements InvocationHandler, MethodInterceptor {
 
@@ -36,8 +35,10 @@ public class LazyLoaderInterceptor implements InvocationHandler, MethodIntercept
 
     @Override
     public Object invoke(Object proxy, Method method, Object[] objects) throws Throwable {
-        if (isGetter(method)) {
-            String propertyName = getPropertyName(method);
+        // 通过 Spring 的 JavaBeans 内省判断是否为 getter，等价于：getXxx/isXxx、无参、非 void
+        PropertyDescriptor propertyDescriptor = BeanUtils.findPropertyForMethod(method);
+        if (propertyDescriptor != null && method.equals(propertyDescriptor.getReadMethod())) {
+            String propertyName = propertyDescriptor.getName();
             PropertyLazyLoader propertyLazyLoader = this.lazyLoaderCache.get(propertyName);
 
             if (propertyLazyLoader != null) {
