@@ -11,10 +11,13 @@ import org.springframework.cglib.proxy.InvocationHandler;
 import java.beans.PropertyDescriptor;
 import java.lang.reflect.Method;
 import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.ConcurrentMap;
 
 public class LazyLoaderInterceptor implements InvocationHandler, MethodInterceptor {
 
     private final Map<String, PropertyLazyLoader> lazyLoaderCache;
+    private final ConcurrentMap<String, Object> loadLocks = new ConcurrentHashMap<>();
     private final Object target;
 
     public LazyLoaderInterceptor(Map<String, PropertyLazyLoader> lazyLoaderCache, Object target) {
@@ -47,12 +50,17 @@ public class LazyLoaderInterceptor implements InvocationHandler, MethodIntercept
                     return data;
                 }
 
-                data = propertyLazyLoader.loadData(proxy);
-
-                if (data != null) {
-                    FieldUtils.writeField(target, propertyName, data, true);
+                // 同一个字段只允许一个线程真正触发加载，其余线程在锁上等待后直接复用结果
+                synchronized (this.loadLocks.computeIfAbsent(propertyName, name -> new Object())) {
+                    data = method.invoke(target, objects);
+                    if (data == null) {
+                        data = propertyLazyLoader.loadData(proxy);
+                        if (data != null) {
+                            FieldUtils.writeField(target, propertyName, data, true);
+                        }
+                    }
+                    return data;
                 }
-                return data;
             }
         }
 
